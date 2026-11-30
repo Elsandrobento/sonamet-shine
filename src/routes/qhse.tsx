@@ -35,8 +35,27 @@ function QHSE() {
       certifiedSince: language === "pt" ? "CERTIFICADA DESDE 2011" : "CERTIFIED SINCE 2011",
       title: language === "pt" ? "Sistema de Gestão da Qualidade" : "Quality Management System",
       desc: language === "pt"
-        ? "Garantia da qualidade em todas as etapas da fabricação, qualificação de procedimentos de soldadura (WPQR) e processo integral de entrega para garantir a total satisfação do cliente."
-        : "Quality assurance across fabrication, welding qualification (WPQR), and the full project delivery process to ensure complete client satisfaction.",
+        ? [
+            "“A melhoria contínua é aplicada a todas as atividades da Sonamet, de forma a desenvolver uma verdadeira cultura de sucesso. Todas as áreas estão empenhadas em alcançar padrões mais elevados e em garantir o cumprimento integral das obrigações de conformidade. As melhores práticas são partilhadas internamente através da existência de equipas de melhoria, cujo principal objetivo é reorganizar os seus processos e a interface com todos os outros processos, proporcionando assim um nível de serviços melhorado.”",
+          ]
+        : [
+            "“Continual Improvement is applied to all Sonamet activities, in order to develop a real success culture. All areas are committed to achieving higher standards and assure a total compliance obligations. Best practices are shared internally through the existence of improvement teams whose main purpose is to reorganize their processes and the interface with all the other processes, thus providing an improved level of services.”",
+          ],
+      pdf: "/documents/SONAMET_ISO_45001.pdf",
+    },
+    {
+      code: "ISO 45001",
+      certifiedSince: language === "pt" ? "CERTIFICADA DESDE 2023" : "CERTIFIED SINCE 2023",
+      title: language === "pt" ? "Sistema de Gestão de Segurança e Saúde Ocupacional" : "Occupational Health & Safety Management System",
+      desc: language === "pt"
+        ? [
+            "Na Sonamet, operamos num dos sectores mais dinâmicos e exigentes do mundo. No mercado de Oil & Gas, a eficiência operacional é indissociável de uma segurança rigorosa. É por isso que estruturamos as nossas actividades de acordo com a ISO 45001, a norma internacional de referência para o Sistema de Gestão de Saúde e Segurança Ocupacional.",
+            "O cumprimento desta norma reflecte o nosso compromisso inegociável em proporcionar um ambiente de trabalho seguro, prevenir acidentes e proteger a integridade física e mental dos nossos colaboradores, subcontratados e parceiros, garantindo a continuidade do negócio com o menor impacto possível nos riscos.",
+          ]
+        : [
+            "At Sonamet, we operate in one of the most dynamic and demanding sectors in the world. In the Oil & Gas market, operational efficiency is inseparable from rigorous safety. This is why we structure our operations under ISO 45001, the international benchmark standard for Occupational Health and Safety Management Systems.",
+            "Compliance with this standard reflects our non-negotiable commitment to providing a safe working environment, preventing accidents and protecting the physical and mental integrity of our employees, subcontractors, and partners, while ensuring business continuity with the lowest possible risk impact.",
+          ],
       pdf: "/documents/SONAMET_ISO_45001.pdf",
     },
     {
@@ -44,18 +63,13 @@ function QHSE() {
       certifiedSince: language === "pt" ? "CERTIFICADA DESDE 2016" : "CERTIFIED SINCE 2016",
       title: language === "pt" ? "Sistema de Gestão Ambiental" : "Environmental Management System",
       desc: language === "pt"
-        ? "Minimização rigorosa do impacto ambiental através de práticas sólidas de gestão, controlo de emissões, gestão de resíduos e cumprimento estrito das obrigações de conformidade."
-        : "Minimizing adverse environmental impact through strong management practices, emissions monitoring, waste reduction, and compliance fulfillment.",
+        ? [
+            "Estamos empenhados em responder às expectativas da sociedade relativamente ao desenvolvimento sustentável, através do cumprimento rigoroso das obrigações de conformidade, e a adopção das melhores práticas disponíveis para mitigação dos impactos ambientais adversos das nossas actividades.",
+          ]
+        : [
+            "We are committed to meeting society’s expectations for sustainable development by strictly fulfilling compliance obligations and adopting the best available practices to mitigate the adverse environmental impacts of our activities.",
+          ],
       pdf: "/documents/SONAMET_ISO_14001.pdf",
-    },
-    {
-      code: "ISO 45001",
-      certifiedSince: language === "pt" ? "CERTIFICADA DESDE 2023" : "CERTIFIED SINCE 2023",
-      title: language === "pt" ? "Saúde e Segurança Ocupacional" : "Occupational Health & Safety",
-      desc: language === "pt"
-        ? "Ambiente de trabalho seguro, prevenção de lesões e problemas de saúde relacionados com o trabalho e melhoria contínua do desempenho de Saúde e Segurança no Trabalho."
-        : "Safe and healthy workplace, prevention of work-related injury and ill health, and continuous improvement of occupational safety performance.",
-      pdf: "/documents/SONAMET_ISO_45001.pdf",
     },
   ];
 
@@ -107,7 +121,13 @@ function QHSE() {
                     </span>
                   </div>
                   <h3 className="font-display text-lg font-bold text-foreground mb-3">{iso.title}</h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">{iso.desc}</p>
+                  <div className="space-y-3 mb-6">
+                    {iso.desc.map((paragraph, idx) => (
+                      <p key={idx} className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="pt-4 border-t border-border">
