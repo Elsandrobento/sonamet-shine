@@ -9,3 +9,8 @@ cloudflared.exe
 *.zip
 *.pptx
 "logo Clients"
+.git
+dist
+.env*
+Novos Pdfs acyualizados
+Proposta_Comercial_SONAMET.html
