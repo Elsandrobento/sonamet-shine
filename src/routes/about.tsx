@@ -8,6 +8,8 @@ import team from "@/assets/team.jpg";
 import photoCarlosPaixao from "@/assets/team-carlos-paixao.jpg";
 import photoMarcolinoTrosso from "@/assets/team-marcolino-trosso.jpg";
 import photoDomingosAugusto from "@/assets/team-domingos-augusto.jpg";
+import photoOlivierMollaret from "@/assets/team-olivier-mollaret.jpg";
+import photoSandroFerreira from "@/assets/team-sandro-ferreira.jpg";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const Route = createFileRoute("/about")({
@@ -152,9 +154,9 @@ export function About() {
   ];
 
   const leadershipRoster = [
-    { name: "Olivier Mollaret", role: t("Director Geral Adjunto", "Deputy General Manager"), photo: undefined, photoPosition: "object-center" },
+    { name: "Olivier Mollaret", role: t("Director Geral Adjunto", "Deputy General Manager"), photo: photoOlivierMollaret, photoPosition: "object-top" },
     { name: "Carlos Paixão", role: t("Director Financeiro e Administrativo", "Financial & Administrative Manager"), photo: photoCarlosPaixao, photoPosition: "object-top" },
-    { name: "Sandro Ferreira", role: t("Director Comercial e Marketing", "Sales & Marketing Manager"), photo: undefined, photoPosition: "object-center" },
+    { name: "Sandro Ferreira", role: t("Director Comercial e Marketing", "Sales & Marketing Manager"), photo: photoSandroFerreira, photoPosition: "object-top" },
     { name: "Domingos Augusto", role: t("Director de Recursos Humanos", "HR Manager"), photo: photoDomingosAugusto, photoPosition: "object-center" },
     { name: "Marcolino Trosso", role: t("Director de QHSE", "QHSE Manager"), photo: photoMarcolinoTrosso, photoPosition: "object-top" },
     { name: t("A nomear", "To be nominated"), role: t("Director de Projetos", "Projects Director"), photo: undefined, photoPosition: "object-center" },
